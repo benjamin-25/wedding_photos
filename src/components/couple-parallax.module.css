@@ -1,3 +1,9 @@
+/* En escritorio el contenedor es "transparente" para que los medallones
+   (position: absolute) sigan anclándose a .page, como antes. */
+.row {
+  display: contents;
+}
+
 /* Medallones de los novios: contenedor que recibe el transform del parallax
    y recorta la foto en círculo (el borde dorado y la sombra van aquí). */
 .slot {
@@ -27,10 +33,27 @@
   object-fit: cover;
 }
 
-/* En pantallas estrechas las dos caras a los lados no caben ni aportan:
-   se ocultan para no robar protagonismo al hero. */
+/* En pantallas estrechas los medallones se muestran en fila, centrados sobre
+   el hero, para que se vean bien en móvil sin tapar el contenido. */
 @media (max-width: 1279px) {
+  .row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(16px, 5vw, 28px);
+    /* Acerca las fotos al hero para que se lean como un bloque conjunto. */
+    margin-bottom: -24px;
+    position: relative;
+    z-index: 1;
+  }
+
   .slot {
-    display: none;
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: clamp(96px, 28vw, 140px);
+    height: clamp(96px, 28vw, 140px);
+    flex-shrink: 0;
   }
 }

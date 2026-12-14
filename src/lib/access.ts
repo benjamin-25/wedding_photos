@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { getAdminEmails, getGuestListEmail } from '@/lib/env';
+import { getAdminEmails, getGuestListEmails } from '@/lib/env';
 
 /**
  * Quién puede hacer qué, y el único sitio donde se decide.
@@ -71,6 +71,7 @@ export function canUpload(email: string | null | undefined): boolean {
 }
 
 export function canViewGuestList(email: string | null | undefined): boolean {
-  const allowed = getGuestListEmail();
-  return allowed !== null && normalize(email) === allowed;
+  const value = normalize(email);
+  const allowed = getGuestListEmails();
+  return value !== null && allowed !== null && allowed.includes(value);
 }

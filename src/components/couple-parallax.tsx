@@ -22,7 +22,8 @@ const MOUSE_Y_SHIFT = 8;
  *
  * Ambos movimientos se calculan con `requestAnimationFrame` y un solo frame
  * por evento. Si el sistema pide menos movimiento (`prefers-reduced-motion`),
- * las fotos quedan fijas. En pantallas estrechas se ocultan desde el CSS.
+ * las fotos quedan fijas. En pantallas estrechas se muestran en fila sobre el
+ * hero (sin parallax) para mantener la usabilidad en móvil.
  */
 export function CoupleParallax() {
   const leftRef = useRef<HTMLDivElement>(null);
@@ -31,11 +32,20 @@ export function CoupleParallax() {
   useEffect(() => {
     // Respeta la preferencia del sistema: nada de parallax si está reducido.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // El parallax solo aplica en el layout de escritorio (medallones absolutos
+    // a los lados). En móvil las fotos van en flujo, así que no se transforman.
+    const desktop = window.matchMedia('(min-width: 1280px)');
 
     const state = { scrollY: 0, mx: 0, my: 0, raf: 0 };
 
     const apply = () => {
       state.raf = 0;
+      if (!desktop.matches) {
+        // Fuera de escritorio: limpia cualquier transform residual.
+        if (leftRef.current) leftRef.current.style.transform = '';
+        if (rightRef.current) rightRef.current.style.transform = '';
+        return;
+      }
       // Scroll: ambas van más lento que el contenido y en sentidos opuestos.
       const offset = state.scrollY * COUPLE_CONFIG.speed;
       // Ratón: desplazamiento horizontal igual para las dos (efecto de capa)
@@ -68,19 +78,24 @@ export function CoupleParallax() {
       schedule();
     };
 
+    // Al cruzar el breakpoint, aplica o limpia el transform según corresponda.
+    const onDesktopChange = () => schedule();
+
     apply();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('mousemove', onMouseMove, { passive: true });
+    desktop.addEventListener('change', onDesktopChange);
 
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('mousemove', onMouseMove);
+      desktop.removeEventListener('change', onDesktopChange);
       if (state.raf) cancelAnimationFrame(state.raf);
     };
   }, []);
 
   return (
-    <>
+    <div className={styles.row} aria-label="Fotos de los novios">
       <div ref={leftRef} className={`${styles.slot} ${styles.slotLeft}`}>
         <Image
           className={styles.photo}
@@ -88,6 +103,7 @@ export function CoupleParallax() {
           alt={COUPLE_CONFIG.left.alt}
           width={400}
           height={400}
+          loading="eager"
           // Las fotos ya van optimizadas como WebP (480 px, <40 KB): se sirven
           // directamente, sin pasar por el optimizador de /_next/image. Así se
           // elimina la caché intermedia y el recorte que causaba el círculo
@@ -102,9 +118,10 @@ export function CoupleParallax() {
           alt={COUPLE_CONFIG.right.alt}
           width={400}
           height={400}
+          loading="eager"
           unoptimized
         />
       </div>
-    </>
+    </div>
   );
 }

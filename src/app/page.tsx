@@ -44,13 +44,11 @@ export default async function Home() {
       <div className={styles.hero}>
         <p className={styles.eyebrow}>Nuestra Boda</p>
         <h1 className={styles.title}>{title}</h1>
-        {dateLabel ? (
-          <p className={styles.date}>{dateLabel}</p>
-        ) : (
-          <p className={styles.date}>
-            Comparte con nosotros los mejores momentos
-          </p>
-        )}
+        {dateLabel && <p className={styles.date}>{dateLabel}</p>}
+        <p className={styles.date}>
+          Queremos ver nuestra boda a través de tus ojos. Sube tus mejores fotos
+          de la celebración.
+        </p>
 
         <div className={styles.actions}>
           <Link className="btn btn-primary" href={ROUTES.GALLERY}>
@@ -65,9 +63,9 @@ export default async function Home() {
             </Link>
           )}
           {isValidAdmin && (
-          <Link className="btn btn-primary" href={ROUTES.ADMIN}>
-            Administrar
-          </Link>
+            <Link className="btn btn-primary" href={ROUTES.ADMIN}>
+              Administrar
+            </Link>
           )}
         </div>
       </div>
