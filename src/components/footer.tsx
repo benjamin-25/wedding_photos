@@ -1,4 +1,5 @@
-import { CREDITS_CONFIG } from '@/lib/constants';
+import Link from 'next/link';
+import { CREDITS_CONFIG, ROUTES } from '@/lib/constants';
 import type { SocialIconName } from '@/lib/constants';
 import styles from './footer.module.css';
 
@@ -120,6 +121,17 @@ export function Footer() {
               </ExternalLink>
             </li>
           </ul>
+          <nav className={styles.legal} aria-label="Información legal">
+            <Link className={styles.legalLink} href={ROUTES.PRIVACY}>
+              Política de privacidad
+            </Link>
+            <span className={styles.legalSeparator} aria-hidden="true">
+              ·
+            </span>
+            <Link className={styles.legalLink} href={ROUTES.TERMS}>
+              Condiciones del servicio
+            </Link>
+          </nav>
           <p className={styles.copyright}>
             © {year} {author}. Todos los derechos reservados.
           </p>

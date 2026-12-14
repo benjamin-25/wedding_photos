@@ -6,7 +6,7 @@ import { ROUTES } from "@/lib/constants";
 import { getWeddingConfig } from "@/lib/env";
 import styles from "./page.module.css";
 import { auth } from "@/auth";
-import { isAdmin } from "@/lib/access";
+import { canViewGuestList, isAdmin } from "@/lib/access";
 
 export const metadata: Metadata = {
   title: "Fotos Boda Tatiana & Daniel",
@@ -33,6 +33,7 @@ export default async function Home() {
   const session = await auth();
 
   const isValidAdmin = isAdmin(session?.user?.email);
+  const canSeeGuestList = canViewGuestList(session?.user?.email);
 
   const { title, date } = getWeddingConfig();
   const dateLabel = formatWeddingDate(date);
@@ -58,6 +59,11 @@ export default async function Home() {
           <Link className="btn btn-primary" href={ROUTES.UPLOAD}>
             Subir fotos
           </Link>
+          {canSeeGuestList && (
+            <Link className="btn btn-primary" href={ROUTES.TABLES}>
+              Buscar mi mesa
+            </Link>
+          )}
           {isValidAdmin && (
           <Link className="btn btn-primary" href={ROUTES.ADMIN}>
             Administrar

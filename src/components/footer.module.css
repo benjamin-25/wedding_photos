@@ -93,6 +93,29 @@
   flex-shrink: 0;
 }
 
+.legal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.legalLink {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legalLink:hover {
+  color: var(--accent);
+}
+
+.legalSeparator {
+  color: var(--muted);
+}
+
 .copyright {
   font-size: 0.75rem;
   color: var(--muted);
@@ -114,6 +137,10 @@
   }
 
   .socials {
+    justify-content: center;
+  }
+
+  .legal {
     justify-content: center;
   }
 }

@@ -34,6 +34,12 @@ export function isPhotoSize(value: string | null | undefined): value is PhotoSiz
 
 export type SocialIconName = 'linkedin' | 'github' | 'instagram' | 'x' | 'email';
 
+export const LEGAL_CONFIG = {
+  owner: 'Benjamin Paba',
+  contactEmail: 'bodatatianadaniel25@gmail.com',
+  lastUpdated: '14 de diciembre de 2026',
+} as const;
+
 /**
  * Créditos del pie de página: quién lo hizo, sus redes y su web.
  *
@@ -92,6 +98,9 @@ export const ROUTES = {
   UPLOAD: '/upload',
   LOGIN: '/login',
   UNAUTHORIZED: '/no-autorizado',
+  PRIVACY: '/privacidad',
+  TERMS: '/terminos',
+  TABLES: '/mesas',
   API: {
     PHOTOS: '/api/photos',
     ALBUMS: '/api/photos/albums',

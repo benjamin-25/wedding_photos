@@ -92,6 +92,12 @@ const VARS = {
     description:
       'Cuentas con acceso al panel de administración (/admin), separadas por comas. El resto de cuentas de Google sube fotos sin estar en ninguna lista',
   },
+  GUEST_LIST_EMAIL: {
+    group: 'auth',
+    optional: true,
+    description:
+      'Cuenta con acceso a la lista de invitados y mesas (/mesas). Solo esa cuenta puede verla',
+  },
   GOOGLE_CLIENT_ID: {
     group: 'drive',
     // El ID de cliente OAuth de una app web es público por diseño: aparece en
@@ -427,6 +433,17 @@ export function isDriveConfigured(): boolean {
     getEnvVar('GOOGLE_REFRESH_TOKEN') !== undefined &&
     getEnvVar('GOOGLE_DRIVE_FOLDER_ID') !== undefined
   );
+}
+
+/**
+ * Correo autorizado a ver la lista de invitados y mesas.
+ * Devuelve `null` si no está definido o no es un email válido.
+ */
+export function getGuestListEmail(): string | null {
+  const raw = getEnvVar('GUEST_LIST_EMAIL');
+  if (!raw) return null;
+  const email = raw.trim().toLowerCase();
+  return EMAIL_PATTERN.test(email) ? email : null;
 }
 
 /**

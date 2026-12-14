@@ -33,5 +33,5 @@ export const config = {
   // entrar no hay panel. Cualquier cuenta de Google puede logearse, así que
   // el proxy no excluye a nadie, solo evita enseñar el panel a anónimos.
   // `POST /api/photos/upload` vuelve a comprobar el permiso por su cuenta.
-  matcher: ['/admin/:path*', '/upload/:path*'],
+  matcher: ['/admin/:path*', '/upload/:path*', '/mesas/:path*'],
 };
