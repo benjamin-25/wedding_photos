@@ -95,8 +95,9 @@ const VARS = {
   GUEST_LIST_EMAIL: {
     group: 'auth',
     optional: true,
+    isList: true,
     description:
-      'Cuenta con acceso a la lista de invitados y mesas (/mesas). Solo esa cuenta puede verla',
+      'Cuentas con acceso a la lista de invitados y mesas (/mesas), separadas por comas. Solo esas cuentas pueden verla',
   },
   GOOGLE_CLIENT_ID: {
     group: 'drive',
@@ -436,14 +437,11 @@ export function isDriveConfigured(): boolean {
 }
 
 /**
- * Correo autorizado a ver la lista de invitados y mesas.
- * Devuelve `null` si no está definido o no es un email válido.
+ * Cuentas con acceso a la lista de invitados y mesas (/mesas).
+ * Devuelve `null` si no hay ninguna cuenta válida configurada.
  */
-export function getGuestListEmail(): string | null {
-  const raw = getEnvVar('GUEST_LIST_EMAIL');
-  if (!raw) return null;
-  const email = raw.trim().toLowerCase();
-  return EMAIL_PATTERN.test(email) ? email : null;
+export function getGuestListEmails(): string[] | null {
+  return parseEmailList('GUEST_LIST_EMAIL');
 }
 
 /**
